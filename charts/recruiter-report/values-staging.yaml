@@ -15,6 +15,11 @@ replicas: 1
 env:
   ENVIRONMENT: staging
   DB_SSL_MODE: require
+  # Recruiter report v4 (schema 4.0) sent whole to Mobius's v3. Prod stays on
+  # the defaults (v3 pipeline, v2 send shape) until Mobius confirms v3 there.
+  # Rollback: RECRUITER_REPORT_SEND_SCHEMA back to "v2".
+  RECRUITER_REPORT_PIPELINE: "v4"
+  RECRUITER_REPORT_SEND_SCHEMA: "v3"
 
 # Scheduling priority (see monitoring chart's priorityclasses.yaml).
 priorityClassName: hiresense-staging
