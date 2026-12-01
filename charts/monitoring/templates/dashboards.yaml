@@ -2713,7 +2713,7 @@ data:
     {
       "title": "Error Rate",
       "uid": "error-rate",
-      "description": "Errors across HireSense services, staging + prod. HTTP 5xx from Prometheus (http_server_request_duration_seconds, from telemetry.Setup + otelhttp: hiresense-backend, interviewhandoff, matchengine, recruiter-report; matchengine and recruiter-report only after the 2026-12-01 telemetry change is deployed). The two worker binaries have no HTTP server, so they show up only in the log panels. ERROR/WARN log volume from Loki detected_level for every namespace, including matchengine, recruiter-report and the livekit voice-agent drain.",
+      "description": "Errors across HireSense services, staging + prod. HTTP 5xx from Prometheus (http_server_request_duration_seconds, from telemetry.Setup + otelhttp: hiresense-backend, interviewhandoff, matchengine, recruiter-report; matchengine and recruiter-report only after the 2026-12-01 telemetry change is deployed). The two worker binaries have no HTTP server, so they show up only in the log panels. Log panels skip the frontend nginx 'access forbidden by rule' lines: those are scanner probes (/.git/HEAD, /.env) already blocked, logged at error level. ERROR/WARN log volume from Loki detected_level for every namespace, including matchengine, recruiter-report and the livekit voice-agent drain.",
       "tags": ["hiresense", "errors", "go"],
       "schemaVersion": 38,
       "refresh": "30s",
@@ -2780,7 +2780,7 @@ data:
           "type": "stat",
           "gridPos": { "h": 4, "w": 4, "x": 0, "y": 10 },
           "targets": [{
-            "expr": "sum(count_over_time({namespace=~\"$namespace\"} | detected_level=\"error\" [$__range]))",
+            "expr": "sum(count_over_time({namespace=~\"$namespace\"} != \"access forbidden by rule\" | detected_level=\"error\" [$__range]))",
             "instant": true,
             "datasource": { "type": "loki" }
           }],
@@ -2793,7 +2793,7 @@ data:
           "type": "stat",
           "gridPos": { "h": 4, "w": 4, "x": 0, "y": 14 },
           "targets": [{
-            "expr": "sum(count_over_time({namespace=~\"$namespace\"} | detected_level=\"warn\" [$__range]))",
+            "expr": "sum(count_over_time({namespace=~\"$namespace\"} != \"access forbidden by rule\" | detected_level=\"warn\" [$__range]))",
             "instant": true,
             "datasource": { "type": "loki" }
           }],
@@ -2807,7 +2807,7 @@ data:
           "description": "service_name is the Loki label; the voice-agent drain shows as namespace livekit-staging / livekit-prod. detected_level is structured metadata, so it is filtered in the pipeline, not the selector.",
           "gridPos": { "h": 8, "w": 10, "x": 4, "y": 10 },
           "targets": [{
-            "expr": "sum by (namespace, service_name) (count_over_time({namespace=~\"$namespace\"} | detected_level=\"error\" [5m]))",
+            "expr": "sum by (namespace, service_name) (count_over_time({namespace=~\"$namespace\"} != \"access forbidden by rule\" | detected_level=\"error\" [5m]))",
             "legendFormat": "{{ "{{" }}namespace{{ "}}" }} / {{ "{{" }}service_name{{ "}}" }}",
             "datasource": { "type": "loki" }
           }],
@@ -2819,7 +2819,7 @@ data:
           "type": "timeseries",
           "gridPos": { "h": 8, "w": 10, "x": 14, "y": 10 },
           "targets": [{
-            "expr": "sum by (namespace, service_name) (count_over_time({namespace=~\"$namespace\"} | detected_level=\"warn\" [5m]))",
+            "expr": "sum by (namespace, service_name) (count_over_time({namespace=~\"$namespace\"} != \"access forbidden by rule\" | detected_level=\"warn\" [5m]))",
             "legendFormat": "{{ "{{" }}namespace{{ "}}" }} / {{ "{{" }}service_name{{ "}}" }}",
             "datasource": { "type": "loki" }
           }],
@@ -2832,7 +2832,7 @@ data:
           "description": "Most frequent ERROR/WARN messages. Groups on the first 120 chars of the line with timestamps stripped, so near-identical repeats (like a tight retry loop) rise to the top.",
           "gridPos": { "h": 8, "w": 24, "x": 0, "y": 18 },
           "targets": [{
-            "expr": "topk(15, sum by (namespace, service_name, detected_level, msg) (count_over_time({namespace=~\"$namespace\"} | detected_level=~\"error|warn\" | label_format msg=\"{{ "{{" }} regexReplaceAll `[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:,]+` __line__ `~` | trunc 120 {{ "}}" }}\" [$__range])))",
+            "expr": "topk(15, sum by (namespace, service_name, detected_level, msg) (count_over_time({namespace=~\"$namespace\"} != \"access forbidden by rule\" | detected_level=~\"error|warn\" | label_format msg=\"{{ "{{" }} regexReplaceAll `[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:,]+` __line__ `~` | trunc 120 {{ "}}" }}\" [$__range])))",
             "instant": true,
             "format": "table",
             "datasource": { "type": "loki" }
@@ -2855,7 +2855,7 @@ data:
           "gridPos": { "h": 12, "w": 24, "x": 0, "y": 27 },
           "options": { "dedupStrategy": "none", "showLabels": true, "showTime": true, "wrapLogMessage": true, "sortOrder": "Descending" },
           "targets": [{
-            "expr": "{namespace=~\"$namespace\"} | detected_level=\"error\"",
+            "expr": "{namespace=~\"$namespace\"} != \"access forbidden by rule\" | detected_level=\"error\"",
             "datasource": { "type": "loki" }
           }]
         }
