@@ -46,6 +46,8 @@ resources:
 # values-{env}.secrets.yaml (gitignored).
 env:
   APP_ENV: staging
+  ENVIRONMENT: staging # telemetry deployment.environment.name tag
+  OTLP_ENDPOINT: "tempo.monitoring.svc.cluster.local:4318" # empty disables telemetry.Setup: no http_server_* metrics, no traces
   PORT: "8091"
   DB_PORT: "25061"
   DB_POOL_MAX: "10"

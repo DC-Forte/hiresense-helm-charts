@@ -72,6 +72,7 @@ worker:
 # values-{env}.secrets.yaml (gitignored).
 env:
   APP_ENV: production
+  ENVIRONMENT: production # telemetry deployment.environment.name tag
   PORT: "8090"
   DB_PORT: "25061"
   DB_POOL_MAX: "10"

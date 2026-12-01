@@ -15,6 +15,7 @@ replicas: 2
 
 env:
   APP_ENV: production
+  ENVIRONMENT: production # telemetry deployment.environment.name tag
   MATCHENGINE_URL: "http://matchengine.matchengine-prod.svc.cluster.local"
   LIVEKIT_AGENT_NAME: "dc-forte-voice-agent"
   # Prod's LiveKit Cloud project (dc-forte-prod-jd8u7jsc) is confirmed on

@@ -13,6 +13,7 @@ replicas: 1
 
 env:
   APP_ENV: staging
+  ENVIRONMENT: staging # telemetry deployment.environment.name tag
   MATCHENGINE_URL: "http://matchengine.matchengine-staging.svc.cluster.local"
   # base values.yaml's defaults for these are the CLEAN domains, which the
   # 2026-09-12 Phase 5 domain cutover reassigned to prod (see

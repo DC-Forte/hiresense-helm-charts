@@ -17,6 +17,7 @@ resources:
 
 env:
   APP_ENV: production # base values.yaml defaults to staging
+  ENVIRONMENT: production
 
 # Scheduling priority (see monitoring chart's priorityclasses.yaml).
 priorityClassName: hiresense-prod
